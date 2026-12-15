@@ -63,8 +63,8 @@ a:focus-visible{outline:3px solid #F4B93E;outline-offset:3px}
 .cloud-a{animation:cloud-drift 14s ease-in-out infinite}
 .cloud-b{animation:cloud-drift 18s ease-in-out infinite reverse}
 @media (hover:hover) and (pointer:fine){.dl-star{filter:drop-shadow(0 0 12px rgba(244,185,62,.95)) drop-shadow(0 0 26px rgba(224,40,62,.6))}.dl-gold{filter:drop-shadow(0 0 4px rgba(244,185,62,.55))}}
-@media (max-width: 900px){.drum-stage{opacity:.3;width:420px;height:420px;right:-150px;top:110px}}
-@media (max-width: 900px),(pointer:coarse){.drum-tilt,.rong-tilt{transform-style:flat;animation:none;will-change:auto}.ring-el{will-change:auto}.fx-heavy,.drum-glow,.rl-back,.rl-front{display:none}.drum-sweep{display:none}.drum-glow{animation:none;opacity:.7}.shine,.head-bob,.mane-wave,.whisker-wave,.pearl-float,.rong-float,.cloud-a,.cloud-b{animation:none}.rl-dragon{filter:none}.ring-cw{animation-duration:120s}.ring-ccw{animation-duration:120s}}
+@media (max-width: 900px){.drum-stage{opacity:.3}}
+@media (max-width: 900px),(pointer:coarse){.drum-sweep{display:none}.drum-glow{animation:none;opacity:.7}.shine,.head-bob,.mane-wave,.whisker-wave,.pearl-float,.rong-float,.cloud-a,.cloud-b{animation:none}.rl-dragon{filter:none}.ring-cw{animation-duration:120s}.ring-ccw{animation-duration:120s}}
 @media (prefers-reduced-motion: reduce){.drum-tilt,.drum-glow,.drum-sweep,.ring-cw,.ring-ccw,.star-el,.rong-tilt,.rong-float,.shine,.head-bob,.mane-wave,.whisker-wave,.pearl-float,.cloud-a,.cloud-b{animation:none}}
 .pillar{transition:transform .2s ease,border-color .2s ease}
 .pillar:hover{transform:translateY(-4px);border-color:rgba(244,185,62,.55)}
@@ -222,13 +222,13 @@ a:focus-visible{outline:3px solid #F4B93E;outline-offset:3px}
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 1300px; pointer-events: none; opacity: 0.7; background-image: radial-gradient(1.6px 1.6px at 6% 12%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 14% 34%, #F4B93E, transparent), radial-gradient(1.6px 1.6px at 22% 8%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 31% 52%, #3EE6D4, transparent), radial-gradient(1.6px 1.6px at 39% 22%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 47% 70%, #F4B93E, transparent), radial-gradient(1.6px 1.6px at 55% 14%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 63% 44%, #3EE6D4, transparent), radial-gradient(1.6px 1.6px at 71% 78%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 79% 28%, #F4B93E, transparent), radial-gradient(1.6px 1.6px at 86% 60%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 93% 18%, #3EE6D4, transparent), radial-gradient(1.6px 1.6px at 97% 84%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 10% 88%, #F4B93E, transparent), radial-gradient(1.2px 1.2px at 27% 92%, #FFFFFF, transparent);"></div>
 
 <!-- sàn lưới tương lai -->
-<div class="fx-heavy" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 720px; height: 460px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%);">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 720px; height: 460px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%);">
 <div style="position: absolute; left: -50%; right: -50%; top: 0; bottom: -260px; transform: perspective(520px) rotateX(64deg); transform-origin: top center; background-image: linear-gradient(rgba(244,185,62,0.30) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(244,185,62,0.30) 1.5px, transparent 1.5px); background-size: 72px 72px;"></div>
 <div style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #E0283E, #F4B93E, #E0283E, transparent); box-shadow: 0 0 24px 4px rgba(224,40,62,0.6);"></div>
 </div>
 
 <!-- mạch điện tử bên trái -->
-<svg class="fx-heavy" aria-hidden="true" viewBox="0 0 420 700" width="420" height="700" style="position: absolute; left: 0; top: 130px; max-width: none; opacity: 0.5; pointer-events: none; filter: drop-shadow(0 0 6px rgba(62,230,212,0.8));">
+<svg aria-hidden="true" viewBox="0 0 420 700" width="420" height="700" style="position: absolute; left: 0; top: 130px; max-width: none; opacity: 0.5; pointer-events: none; filter: drop-shadow(0 0 6px rgba(62,230,212,0.8));">
 <g fill="none" stroke="#3EE6D4" stroke-width="1.5">
 <path d="M0 60 H90 L130 100 H250 L290 140 V260"/>
 <path d="M0 200 H60 L100 240 V380 L140 420 H230"/>
@@ -242,7 +242,7 @@ a:focus-visible{outline:3px solid #F4B93E;outline-offset:3px}
 </svg>
 
 <!-- mạch điện tử bên phải -->
-<svg class="fx-heavy" aria-hidden="true" viewBox="0 0 420 700" width="420" height="700" style="position: absolute; right: 0; top: 760px; max-width: none; opacity: 0.4; transform: scaleX(-1); pointer-events: none; filter: drop-shadow(0 0 6px rgba(62,230,212,0.8));">
+<svg aria-hidden="true" viewBox="0 0 420 700" width="420" height="700" style="position: absolute; right: 0; top: 760px; max-width: none; opacity: 0.4; transform: scaleX(-1); pointer-events: none; filter: drop-shadow(0 0 6px rgba(62,230,212,0.8));">
 <g fill="none" stroke="#3EE6D4" stroke-width="1.5">
 <path d="M0 60 H90 L130 100 H250 L290 140 V260"/>
 <path d="M0 200 H60 L100 240 V380 L140 420 H230"/>
@@ -307,7 +307,7 @@ KÊNH YOUTUBE CHÍNH THỨC
 <div class="rong-stage" aria-hidden="true">
 <div class="rong-tilt">
 
-<svg class="rl rl-back" style="transform: translateZ(-120px) scale(1.0667);" viewBox="0 0 1300 460">
+<svg class="rl" style="transform: translateZ(-120px) scale(1.0667);" viewBox="0 0 1300 460">
 <defs>
 <radialGradient id="rg-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E0283E" stop-opacity="0.55"/><stop offset="0.6" stop-color="#E0283E" stop-opacity="0.2"/><stop offset="1" stop-color="#E0283E" stop-opacity="0"/></radialGradient>
 <g id="rg-cloud" fill="none" stroke-linecap="round">
@@ -398,7 +398,7 @@ KÊNH YOUTUBE CHÍNH THỨC
 </g>
 </svg>
 
-<svg class="rl rl-front" style="transform: translateZ(110px) scale(0.9423);" viewBox="0 0 1300 460">
+<svg class="rl" style="transform: translateZ(110px) scale(0.9423);" viewBox="0 0 1300 460">
 <g class="cloud-b"><use href="#rg-cloud" transform="translate(1240,330) scale(0.6)" stroke="#F4B93E" opacity="0.8"/></g>
 <g class="cloud-a"><use href="#rg-cloud" transform="translate(220,404) scale(0.8)" stroke="#3EE6D4" opacity="0.8"/></g>
 <g fill="#FFE9A8" opacity="0.8">
