@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCSOC // NATIONAL CYBER SECURITY OPERATIONS COMMAND (SIMULATION)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Leaflet Real Dark World Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Chart.js & Lucide -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Đảm bảo đường dẫn CSS khớp với thư mục của bạn -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Subtle Tactical Grid Overlay -->
+  <div class="hud-grid-bg"></div>
+
+  <!-- Boot Sequence -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-box">
+      <div class="boot-hex">⬡</div>
+      <div class="boot-title">NCSOC // STRATEGIC CYBER COMMAND</div>
+      <div id="boot-status" class="boot-status">ESTABLISHING ENCRYPTED TELEMETRY BUS...</div>
+      <div class="boot-bar"><div id="boot-progress" class="boot-progress"></div></div>
+      <div class="boot-meta font-mono">MODE: ISOLATED TRAINING & SIMULATION SANDBOX</div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <div class="app-shell">
+    <!-- Left Tactical Rail -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-code">NCSOC<span class="text-cyan">.GOV-SIM</span></span>
+          <span class="brand-sub">STRATEGIC DEFENSE GRID</span>
+        </div>
+        <button id="sidebar-close" class="icon-btn mobile-only"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="sim-banner">
+        <span class="pulse-dot"></span>
+        <div>
+          <strong>SIMULATED TELEMETRY</strong>
+          <small>RFC-5737 SANDBOX FEED</small>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-group-label">COMMAND & TELEMETRY</div>
+        <button class="nav-item active" data-page="home">
+          <i data-lucide="radar"></i><span>Command Overview</span>
+        </button>
+        <button class="nav-item" data-page="dashboard">
+          <i data-lucide="layout-dashboard"></i><span>Operations Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="threat-map">
+          <i data-lucide="globe"></i><span>Global Threat Map</span>
+          <span class="nav-tag">LIVE</span>
+        </button>
+
+        <div class="nav-group-label">INTELLIGENCE & SOC</div>
+        <button class="nav-item" data-page="threat-intel">
+          <i data-lucide="brain-circuit"></i><span>Threat Intel & MITRE</span>
+        </button>
+        <button class="nav-item" data-page="soc-monitor">
+          <i data-lucide="terminal"></i><span>SIEM / EDR Telemetry</span>
+        </button>
+        <button class="nav-item" data-page="incident-response">
+          <i data-lucide="siren"></i><span>Incident Response</span>
+          <span id="nav-inc-badge" class="nav-badge">4</span>
+        </button>
+
+        <div class="nav-group-label">DOCTRINE & REFERENCE</div>
+        <button class="nav-item" data-page="knowledge">
+          <i data-lucide="book-open-check"></i><span>Knowledge Library</span>
+        </button>
+        <button class="nav-item" data-page="about">
+          <i data-lucide="info"></i><span>Architecture & Charter</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="defcon-card">
+          <div class="defcon-top">
+            <span>INFOCON LEVEL</span>
+            <span class="font-mono text-cyan">SECTOR-01</span>
+          </div>
+          <div id="defcon-value" class="defcon-value level-elevated">INFOCON 3 // ELEVATED</div>
+          <div class="defcon-bar"><span style="width:65%"></span></div>
+        </div>
+        <div class="footer-controls">
+          <button id="sound-toggle" class="btn btn-outline btn-sm" title="Toggle Tactical Audio Cues">
+            <i data-lucide="volume-x"></i> <span>Audio: OFF</span>
+          </button>
+          <button id="theme-toggle" class="btn btn-outline btn-sm" title="Toggle High Contrast">
+            <i data-lucide="contrast"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Command Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open" class="icon-btn mobile-only"><i data-lucide="menu"></i></button>
+          <div class="breadcrumb">
+            <span class="sys-id">NODE::VN-SOC-CORE01</span>
+            <span class="sep">/</span>
+            <span id="current-page-title" class="text-cyan font-mono">COMMAND OVERVIEW</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="telemetry-pill">
+            <span class="text-muted">EPS:</span>
+            <span id="top-eps" class="font-mono text-green">16,420</span>
+          </div>
+          <div class="clock-box">
+            <i data-lucide="clock"></i>
+            <span id="live-clock" class="font-mono">00:00:00 UTC</span>
+          </div>
+          <button id="btn-sim-surge" class="btn btn-danger btn-sm">
+            <i data-lucide="zap"></i> <span>Trigger Red-Team Drill</span>
+          </button>
+          <div class="notif-wrapper">
+            <button id="notif-btn" class="icon-btn">
+              <i data-lucide="bell"></i>
+              <span id="notif-count" class="notif-dot">3</span>
+            </button>
+            <div id="notif-dropdown" class="notif-dropdown hidden">
+              <div class="notif-header">
+                <span>SOAR / SIEM Dispatch Queue</span>
+                <button id="clear-notifs" class="link-btn">Acknowledge All</button>
+              </div>
+              <div id="notif-list" class="notif-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Live Threat Ticker Tape -->
+      <div class="ticker-bar">
+        <div class="ticker-label">SIMULATED INTEL STREAM</div>
+        <div class="ticker-track">
+          <div id="ticker-content" class="ticker-content font-mono">
+            [SIGMA-2026-884] Suspicious Kerberoasting TGS-REQ spike observed in Sandbox Subnet 192.0.2.0/24  ///  [CVE-2026-3104] Critical RCE signature loaded into Perimeter IPS ruleset (CVSS 9.8)  ///  [BGP-GUARD] Prefix hijack anomaly mitigated automatically via RPKI validation  ///  [CTI-FEED] 14 new RFC-5737 C2 training indicators synchronized across 12 regional sensors
+          </div>
+        </div>
+      </div>
+
+      <main class="content-area">
+        <!-- A. HOME -->
+        <section id="page-home" class="page-view active">
+          <div class="hero-panel">
+            <canvas id="hero-network-canvas"></canvas>
+            <div class="scan-line"></div>
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+
+            <div class="hero-overlay">
+              <div class="hero-meta-row">
+                <span class="hero-tag"><span class="pulse-dot green"></span> ALL SENSORS SYNCHRONIZED // DEMO SANDBOX</span>
+                <span class="font-mono text-muted">LAT: 21.0285° N • LON: 105.8542° E</span>
+              </div>
+
+              <h1 class="hero-title">NATIONAL CYBER SECURITY<br /><span>OPERATIONS CENTER</span></h1>
+              <p class="hero-desc">
+                Hệ thống mô phỏng Trung tâm Chỉ huy & Điều hành An ninh mạng Quốc gia. Tích hợp giám sát lưu lượng biên, phân tích tình báo mối đe dọa chuẩn MITRE ATT&CK, bản đồ tấn công thời gian thực và quy trình phản ứng tự động SOAR.
+              </p>
+
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-goto="dashboard">
+                  <i data-lucide="activity"></i> Enter Operations Dashboard
+                </button>
+                <button class="btn btn-outline" data-goto="threat-map">
+                  <i data-lucide="globe"></i> Open Live Threat Map
+                </button>
+                <button class="btn btn-outline" data-goto="incident-response">
+                  <i data-lucide="siren"></i> Incident Command (4 Active)
+                </button>
+              </div>
+
+              <div class="hero-stats-grid">
+                <div class="tactical-card stat-box">
+                  <div class="stat-label">TELEMETRY EVENTS (24H SIM)</div>
+                  <div id="hero-events-num" class="stat-num text-cyan" data-counter="14892040">0</div>
+                  <div class="stat-sub text-green">▲ 12.4% correlation throughput</div>
+                </div>
+                <div class="tactical-card stat-box">
+                  <div class="stat-label">AUTONOMOUS MITIGATION RATE</div>
+                  <div class="stat-num text-green" data-counter="99.94" data-decimals="2" data-suffix="%">0%</div>
+                  <div class="stat-sub">SOAR + NGFW Inline Blocking</div>
+                </div>
+                <div class="tactical-card stat-box">
+                  <div class="stat-label">PROTECTED INFRASTRUCTURE NODES</div>
+                  <div class="stat-num text-blue" data-counter="4280">0</div>
+                  <div class="stat-sub">Tier-1 Gateways & Scada Sensors</div>
+                </div>
+                <div class="tactical-card stat-box">
+                  <div class="stat-label">MEAN TIME TO CONTAIN (MTTC)</div>
+                  <div class="stat-num text-orange" data-counter="1.4" data-decimals="1" data-suffix=" min">0</div>
+                  <div class="stat-sub">Automated Playbook Execution</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. SECURITY DASHBOARD -->
+        <section id="page-dashboard" class="page-view">
+          <div class="section-header">
+            <div>
+              <h2>Security Operations Dashboard</h2>
+              <p class="text-muted">Giám sát hợp nhất SIEM / NDR / EDR — Toàn bộ số liệu phục vụ mô phỏng đào tạo (DEMO)</p>
+            </div>
+            <div class="header-badges">
+              <span class="badge badge-green">SIEM CLUSTER: HEALTHY</span>
+              <span class="badge badge-cyan">SOAR ENGINE: ARMED</span>
+            </div>
+          </div>
+
+          <div class="grid-4 mb-20">
+            <div class="tactical-card kpi-card">
+              <div class="kpi-top"><span>Cyber Threat Posture</span><i data-lucide="shield-alert" class="text-orange"></i></div>
+              <div id="dash-threat-score" class="kpi-value text-orange">74 / 100</div>
+              <div class="kpi-foot">Elevated Recon & Credential Probes</div>
+            </div>
+            <div class="tactical-card kpi-card">
+              <div class="kpi-top"><span>Blocked Intrusions (1h)</span><i data-lucide="ban" class="text-cyan"></i></div>
+              <div id="dash-blocked" class="kpi-value text-cyan">18,492</div>
+              <div class="kpi-foot text-green">▲ 1,240 blocked in last 5m</div>
+            </div>
+            <div class="tactical-card kpi-card">
+              <div class="kpi-top"><span>Active Incidents</span><i data-lucide="flame" class="text-red"></i></div>
+              <div id="dash-open-inc" class="kpi-value text-red">4</div>
+              <div class="kpi-foot">SLA Compliance: 98.5%</div>
+            </div>
+            <div class="tactical-card kpi-card">
+              <div class="kpi-top"><span>National Backbone Health</span><i data-lucide="heart-pulse" class="text-green"></i></div>
+              <div id="dash-health" class="kpi-value text-green">99.92%</div>
+              <div class="kpi-foot">12/12 IXP Gateways Nominal</div>
+            </div>
+          </div>
+
+          <div class="grid-2-1 mb-20">
+            <div class="tactical-card panel">
+              <div class="panel-header">
+                <h3><i data-lucide="activity"></i> Backbone Ingress vs. Mitigated Attack Traffic (Gbps)</h3>
+                <span class="demo-tag">LIVE SIMULATED STREAM</span>
+              </div>
+              <div class="chart-box"><canvas id="dashTrafficChart"></canvas></div>
+            </div>
+            <div class="tactical-card panel">
+              <div class="panel-header">
+                <h3><i data-lucide="pie-chart"></i> Attack Vector Telemetry</h3>
+                <span class="demo-tag">LAST 24H</span>
+              </div>
+              <div class="chart-box"><canvas id="dashThreatPieChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2 mb-20">
+            <div class="tactical-card panel">
+              <div class="panel-header">
+                <h3><i data-lucide="bell-ring"></i> Priority Triage Queue (Actionable)</h3>
+                <span class="badge badge-red">LIVE TRIAGE</span>
+              </div>
+              <div id="dash-alerts-list" class="alert-stack"></div>
+            </div>
+
+            <div class="tactical-card panel">
+              <div class="panel-header">
+                <h3><i data-lucide="list-ordered"></i> Perimeter IPS / WAF Live Detections</h3>
+                <span class="demo-tag">AUTO-UPDATING</span>
+              </div>
+              <div class="table-responsive">
+                <table class="cyber-table">
+                  <thead>
+                    <tr>
+                      <th>UTC</th>
+                      <th>Signature / Vector</th>
+                      <th>Source (RFC5737)</th>
+                      <th>MITRE</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-events-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+       <!-- C. GLOBAL CYBER THREAT MAP (FUTURISTIC TACTICAL VECTOR) -->
+        <section id="page-threat-map" class="page-view">
+          <div class="section-header wrap-gap">
+            <div>
+              <h2>Global Cyber Threat Telemetry Grid</h2>
+              <p class="text-muted">Mô phỏng quỹ đạo xung đột mạng, vùng nguy hiểm và luồng telemetry toàn cầu (Dữ liệu giả lập giáo dục)</p>
+            </div>
+            <div class="map-controls">
+              <select id="map-filter-type" class="cyber-select">
+                <option value="ALL">ALL VECTORS // FULL SPECTRUM</option>
+                <option value="DDoS">DDoS VOLUMETRIC FLOOD</option>
+                <option value="C2">COMMAND & CONTROL (C2)</option>
+                <option value="Malware">RANSOMWARE / LOADER</option>
+                <option value="Exploit">ZERO-DAY / RCE PROBE</option>
+              </select>
+              <button id="map-radar-toggle" class="btn btn-outline btn-sm"><i data-lucide="radar"></i> <span>Radar: ON</span></button>
+              <button id="map-zoom-in" class="icon-btn" title="Zoom In"><i data-lucide="zoom-in"></i></button>
+              <button id="map-zoom-out" class="icon-btn" title="Zoom Out"><i data-lucide="zoom-out"></i></button>
+              <button id="map-reset" class="btn btn-outline btn-sm"><i data-lucide="crosshair"></i> Reset</button>
+              <button id="map-toggle-pause" class="btn btn-outline btn-sm"><i data-lucide="pause"></i> <span>Pause</span></button>
+            </div>
+          </div>
+
+          <div class="tactical-card map-wrapper-futuristic">
+            <canvas id="futuristicThreatCanvas"></canvas>
+
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+
+            <div class="map-hud-stats">
+              <div class="hud-stat">
+                <span>THREAT VELOCITY (SIM)</span>
+                <strong id="map-pps" class="text-red font-mono">842,610 PPS</strong>
+              </div>
+              <div class="hud-stat">
+                <span>ACTIVE VECTORS</span>
+                <strong id="map-active-arcs" class="text-cyan font-mono">16</strong>
+              </div>
+              <div class="hud-stat">
+                <span>PRIMARY SINKHOLE</span>
+                <strong class="text-green font-mono">VN-CORE-01</strong>
+              </div>
+              <div class="hud-stat">
+                <span>GRID MODE</span>
+                <strong class="text-orange font-mono">VECTOR-HUD v5</strong>
+              </div>
+            </div>
+
+            <div class="map-legend">
+              <div class="legend-title font-mono">VECTOR CLASSIFICATION (SIM)</div>
+              <div><span class="dot critical"></span> DDoS / Critical Exploit</div>
+              <div><span class="dot warning"></span> Malware / Ransomware Beacon</div>
+              <div><span class="dot info"></span> C2 / Recon Telemetry</div>
+              <div class="text-muted mt-4" style="font-size:10.5px;">Drag to Pan • Scroll / Buttons to Zoom</div>
+            </div>
+
+            <div class="map-live-feed">
+              <div class="feed-title">INTERCEPT TELEMETRY FEED // DEMO</div>
+              <div id="map-feed-items" class="feed-items"></div>
+            </div>
+          </div>
+        </section>
+        <!-- D. THREAT INTELLIGENCE CENTER -->
+        <section id="page-threat-intel" class="page-view">
+          <div class="section-header">
+            <div>
+              <h2>Threat Intelligence & MITRE ATT&CK Matrix</h2>
+              <p class="text-muted">Phân tích kỹ thuật tấn công theo khung MITRE ATT&CK và kho chỉ báo IOC mô phỏng chuẩn RFC 5737 / RFC 2606</p>
+            </div>
+          </div>
+
+          <!-- MITRE ATT&CK Tactical Coverage -->
+          <div class="tactical-card panel mb-20">
+            <div class="panel-header">
+              <h3><i data-lucide="grid"></i> MITRE ATT&CK Enterprise Heatmap (Simulated Detections)</h3>
+              <span class="demo-tag">FRAMEWORK v16</span>
+            </div>
+            <div id="mitre-matrix" class="mitre-grid"></div>
+          </div>
+
+          <div class="grid-2 mb-20">
+            <div class="tactical-card panel">
+              <div class="panel-header"><h3>Campaign Classification (Simulated)</h3></div>
+              <div class="chart-box"><canvas id="intelBarChart"></canvas></div>
+            </div>
+            <div class="tactical-card panel">
+              <div class="panel-header"><h3>Attack Surface Exposure Radar</h3></div>
+              <div class="chart-box"><canvas id="intelRadarChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="tactical-card panel">
+            <div class="panel-header wrap-gap">
+              <h3><i data-lucide="database"></i> Indicators of Compromise (IOC) & Reputation Lookup</h3>
+              <div class="filter-bar">
+                <input type="text" id="ioc-search" class="cyber-input" placeholder="Search IP, domain, SHA256, MITRE ID..." />
+                <select id="ioc-type-filter" class="cyber-select">
+                  <option value="ALL">All Types</option>
+                  <option value="IPv4">IPv4 Address</option>
+                  <option value="Domain">Domain Reputation</option>
+                  <option value="SHA256">Malware SHA256</option>
+                </select>
+                <select id="ioc-risk-filter" class="cyber-select">
+                  <option value="ALL">All Severities</option>
+                  <option value="CRITICAL">CRITICAL</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="MEDIUM">MEDIUM</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="cyber-table">
+                <thead>
+                  <tr>
+                    <th>Indicator (Educational Sandbox)</th>
+                    <th>Type</th>
+                    <th>MITRE TTP</th>
+                    <th>Classification</th>
+                    <th>Confidence</th>
+                    <th>Risk</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ioc-tbody"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar">
+              <span id="ioc-page-info" class="text-muted">Page 1</span>
+              <div class="btn-group">
+                <button id="ioc-prev" class="btn btn-outline btn-sm">Prev</button>
+                <button id="ioc-next" class="btn btn-outline btn-sm">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- E. SOC MONITORING CENTER -->
+        <section id="page-soc-monitor" class="page-view">
+          <div class="section-header">
+            <div>
+              <h2>SIEM / EDR Infrastructure Telemetry</h2>
+              <p class="text-muted">Giám sát hiệu năng cụm phân tích log, tường lửa thế hệ mới (NGFW) và luồng Syslog thời gian thực</p>
+            </div>
+            <span class="badge badge-cyan">STREAM INTERVAL: 2.0s</span>
+          </div>
+
+          <div class="grid-4 mb-20">
+            <div class="tactical-card resource-card">
+              <div class="res-head"><span>SIEM Correlation CPU</span><span id="res-cpu-val" class="font-mono text-cyan">42%</span></div>
+              <div class="progress-track"><div id="res-cpu-bar" class="progress-fill bg-cyan" style="width:42%"></div></div>
+              <div class="res-foot">128 vCPU Distributed Cluster</div>
+            </div>
+            <div class="tactical-card resource-card">
+              <div class="res-head"><span>In-Memory Stream Buffer</span><span id="res-ram-val" class="font-mono text-blue">68%</span></div>
+              <div class="progress-track"><div id="res-ram-bar" class="progress-fill bg-blue" style="width:68%"></div></div>
+              <div class="res-foot">696 GB / 1024 GB ECC</div>
+            </div>
+            <div class="tactical-card resource-card">
+              <div class="res-head"><span>Hot Telemetry Lake</span><span id="res-disk-val" class="font-mono text-green">54%</span></div>
+              <div class="progress-track"><div id="res-disk-bar" class="progress-fill bg-green" style="width:54%"></div></div>
+              <div class="res-foot">2.16 PB / 4.0 PB NVMe RAID</div>
+            </div>
+            <div class="tactical-card resource-card">
+              <div class="res-head"><span>NGFW DPI Engine Load</span><span id="res-fw-val" class="font-mono text-orange">76%</span></div>
+              <div class="progress-track"><div id="res-fw-bar" class="progress-fill bg-orange" style="width:76%"></div></div>
+              <div class="res-foot">TLS 1.3 Inspection Nominal</div>
+            </div>
+          </div>
+
+          <div class="grid-2 mb-20">
+            <div class="tactical-card panel">
+              <div class="panel-header">
+                <h3><i data-lucide="server"></i> Critical Infrastructure Sensors</h3>
+                <span class="demo-tag">HEARTBEAT OK</span>
+              </div>
+              <div id="server-grid" class="server-grid"></div>
+            </div>
+
+            <div class="tactical-card panel">
+              <div class="panel-header">
+                <h3><i data-lucide="bar-chart-3"></i> SIEM Ingestion Rate (Events / Sec)</h3>
+                <span class="demo-tag">REAL-TIME SIM</span>
+              </div>
+              <div class="chart-box"><canvas id="socPerfChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="tactical-card panel">
+            <div class="panel-header wrap-gap">
+              <h3><i data-lucide="terminal"></i> Raw Syslog / CEF Telemetry Console</h3>
+              <div class="filter-bar">
+                <input type="text" id="log-keyword" class="cyber-input" placeholder="Grep log keyword..." />
+                <select id="log-level-filter" class="cyber-select">
+                  <option value="ALL">All Severity</option>
+                  <option value="INFO">INFO</option>
+                  <option value="WARN">WARN</option>
+                  <option value="ALERT">ALERT</option>
+                  <option value="CRIT">CRIT</option>
+                </select>
+                <button id="log-clear-btn" class="btn btn-outline btn-sm">Flush Buffer</button>
+              </div>
+            </div>
+            <div id="live-log-terminal" class="log-terminal"></div>
+          </div>
+        </section>
+
+        <!-- F. INCIDENT RESPONSE CENTER -->
+        <section id="page-incident-response" class="page-view">
+          <div class="section-header wrap-gap">
+            <div>
+              <h2>Incident Command & SOAR Playbooks</h2>
+              <p class="text-muted">Quản lý vòng đời xử lý sự cố chuẩn NIST SP 800-61r2 (Dữ liệu mô phỏng lưu bền vững trên LocalStorage)</p>
+            </div>
+            <button id="btn-new-incident" class="btn btn-primary">
+              <i data-lucide="plus-circle"></i> Declare Simulated Incident
+            </button>
+          </div>
+
+          <div class="tactical-card panel mb-20">
+            <div class="panel-header">
+              <h3>NIST SP 800-61 Incident Response Pipeline</h3>
+              <span class="font-mono text-cyan">AUTOMATED SOAR READY</span>
+            </div>
+            <div class="workflow-steps">
+              <div class="wf-step"><span class="wf-num">STAGE 01</span><strong>Preparation</strong><small>Baselines & Playbooks</small></div>
+              <div class="wf-step"><span class="wf-num">STAGE 02</span><strong>Detection</strong><small>SIEM Alert & Triage</small></div>
+              <div class="wf-step"><span class="wf-num">STAGE 03</span><strong>Containment</strong><small>EDR Host Quarantine</small></div>
+              <div class="wf-step"><span class="wf-num">STAGE 04</span><strong>Eradication</strong><small>Artifact Purge & Patch</small></div>
+              <div class="wf-step"><span class="wf-num">STAGE 05</span><strong>Recovery</strong><small>Service Validation</small></div>
+              <div class="wf-step"><span class="wf-num">STAGE 06</span><strong>Post-Incident</strong><small>Lessons & Rule Update</small></div>
+            </div>
+          </div>
+
+          <div class="tactical-card panel">
+            <div class="panel-header wrap-gap">
+              <h3>Active Case Queue</h3>
+              <div class="filter-bar">
+                <select id="inc-sev-filter" class="cyber-select">
+                  <option value="ALL">All Severities</option>
+                  <option value="CRITICAL">CRITICAL</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="MEDIUM">MEDIUM</option>
+                  <option value="LOW">LOW</option>
+                </select>
+                <select id="inc-status-filter" class="cyber-select">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="Investigating">Investigating</option>
+                  <option value="Contained">Contained</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="cyber-table">
+                <thead>
+                  <tr>
+                    <th>Case ID</th>
+                    <th>Incident Title</th>
+                    <th>MITRE Tactic</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Lead Handler</th>
+                    <th>Command</th>
+                  </tr>
+                </thead>
+                <tbody id="incident-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- G. SECURITY KNOWLEDGE CENTER -->
+        <section id="page-knowledge" class="page-view">
+          <div class="section-header wrap-gap">
+            <div>
+              <h2>Cybersecurity Doctrine & Knowledge Center</h2>
+              <p class="text-muted">Tài liệu tham chiếu chuyên ngành cho đào tạo vận hành SOC và kiến trúc phòng thủ</p>
+            </div>
+            <input type="text" id="kb-search" class="cyber-input" placeholder="Search 10 knowledge domains..." />
+          </div>
+          <div id="kb-grid" class="kb-grid"></div>
+        </section>
+
+        <!-- H. ABOUT US -->
+        <section id="page-about" class="page-view">
+          <div class="section-header">
+            <div>
+              <h2>NCSOC Simulation Architecture & Charter</h2>
+              <p class="text-muted">Mô hình Trung tâm Điều hành An ninh mạng phục vụ diễn tập và giáo dục</p>
+            </div>
+          </div>
+
+          <div class="tactical-card disclaimer-box mb-20">
+            <i data-lucide="alert-triangle" class="text-orange"></i>
+            <div>
+              <strong>SIMULATION & EDUCATIONAL DISCLAIMER:</strong>
+              <p>Nền tảng này được xây dựng phục vụ mục đích học tập, nghiên cứu kiến trúc SOC và trình diễn trực quan hóa dữ liệu an toàn thông tin. Hệ thống không kết nối tới hạ tầng mạng thật, không thực hiện quét/tấn công mạng và không đại diện cho bất kỳ cơ quan nhà nước hay tổ chức chính phủ nào.</p>
+            </div>
+          </div>
+
+          <div class="grid-3 mb-20">
+            <div class="tactical-card panel">
+              <h3 class="text-cyan mb-8"><i data-lucide="target"></i> Sứ mệnh vận hành</h3>
+              <p class="text-muted">Mô phỏng chân thực môi trường làm việc của các chuyên gia SOC Tier 1–3, giúp chuẩn hóa quy trình phân tích cảnh báo, săn tìm mối đe dọa và phản ứng sự cố.</p>
+            </div>
+            <div class="tactical-card panel">
+              <h3 class="text-blue mb-8"><i data-lucide="eye"></i> Tầm nhìn công nghệ</h3>
+              <p class="text-muted">Kết hợp phân tích hành vi bằng AI (UEBA), tự động hóa điều phối SOAR và kiến trúc Zero Trust để rút ngắn thời gian phát hiện (MTTD) và cô lập (MTTC).</p>
+            </div>
+            <div class="tactical-card panel">
+              <h3 class="text-green mb-8"><i data-lucide="shield-check"></i> Nguyên tắc bảo mật</h3>
+              <p class="text-muted">Bảo toàn bộ ba CIA Triad, áp dụng phòng thủ theo chiều sâu (Defense-in-Depth) và nguyên tắc giả định xâm nhập (Assume Breach).</p>
+            </div>
+          </div>
+
+          <div class="tactical-card panel">
+            <div class="panel-header">
+              <h3>Simulated SOC Command Structure</h3>
+              <span class="demo-tag">TIERED OPERATIONS</span>
+            </div>
+            <div class="grid-4">
+              <div class="team-card">
+                <div class="team-role text-cyan">TIER 1 // ALERT TRIAGE</div>
+                <h4>24/7 Queue Monitoring</h4>
+                <p class="text-muted">Sàng lọc cảnh báo SIEM, xác minh IOC ban đầu và phân loại mức độ nghiêm trọng.</p>
+              </div>
+              <div class="team-card">
+                <div class="team-role text-blue">TIER 2 // INCIDENT RESPONSE</div>
+                <h4>Containment & Eradication</h4>
+                <p class="text-muted">Điều tra chuyên sâu trên EDR/NDR, cô lập máy trạm nhiễm mã độc và khôi phục dịch vụ.</p>
+              </div>
+              <div class="team-card">
+                <div class="team-role text-orange">TIER 3 // THREAT HUNTING</div>
+                <h4>DFIR & Malware Analysis</h4>
+                <p class="text-muted">Săn tìm dấu vết APT ẩn sâu trong hạ tầng, dịch ngược mẫu mã độc và điều tra chứng cứ số.</p>
+              </div>
+              <div class="team-card">
+                <div class="team-role text-green">CTI & DETECTION ENG</div>
+                <h4>Sigma / YARA & SOAR</h4>
+                <p class="text-muted">Xây dựng luật phát hiện hành vi mới và tối ưu hóa kịch bản phản ứng tự động.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box tactical-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Command Briefing</h3>
+        <button id="modal-close" class="icon-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Đảm bảo đường dẫn JS khớp với thư mục của bạn -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
