@@ -17,43 +17,12 @@ body{margin:0;background:#080C16;font-family:'Be Vietnam Pro',system-ui,sans-ser
 a{color:#F4B93E;text-decoration:none}
 a:hover{color:#FFD27A}
 a:focus-visible{outline:3px solid #F4B93E;outline-offset:3px}
-html{scroll-behavior:smooth}
-[id]{scroll-margin-top:84px}
-.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(8,12,22,.97),rgba(8,12,22,.92));border-bottom:1px solid rgba(255,255,255,.06)}
-.topbar-in{position:relative;max-width:1200px;margin:0 auto;box-sizing:border-box;padding:14px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
-.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#F4B93E,#E0283E);transform:scaleX(0);transform-origin:0 50%}
-.nav-link{position:relative;color:#C9D2E4;font-weight:500;font-size:15px;padding:6px 0;transition:color .2s}
-.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#F4B93E,#E0283E);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-link{color:#C9D2E4;font-weight:500;font-size:15px}
 .nav-link:hover{color:#FFFFFF}
-.nav-link:hover::after,.nav-link:focus-visible::after{transform:scaleX(1)}
-.btn-red,.btn-out{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,color .2s,box-shadow .25s}
 .btn-red{background:#E0283E;color:#FFFFFF}
 .btn-red:hover{background:#F23A50;color:#FFFFFF}
 .btn-out{border:2px solid rgba(255,255,255,.28);color:#FFFFFF}
 .btn-out:hover{border-color:#F4B93E;color:#F4B93E}
-.btn-red::after,.btn-out::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg) translateX(0);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transition:transform .7s ease}
-.btn-red:hover::after,.btn-out:hover::after{transform:skewX(-20deg) translateX(520%)}
-.btn-red:hover,.btn-out:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(224,40,62,.35)}
-.btn-red:active,.btn-out:active{transform:translateY(0)}
-.aurora{position:absolute;width:900px;height:900px;border-radius:50%;pointer-events:none;will-change:transform;animation:aurora-drift 28s ease-in-out infinite alternate}
-.a1{left:-380px;top:520px;background:radial-gradient(circle,rgba(62,230,212,.26),transparent 64%)}
-.a2{right:-400px;top:1700px;background:radial-gradient(circle,rgba(224,40,62,.30),transparent 64%);animation-duration:34s}
-.a3{left:-300px;top:3000px;background:radial-gradient(circle,rgba(244,185,62,.20),transparent 64%);animation-duration:30s}
-.a4{right:-360px;top:4300px;background:radial-gradient(circle,rgba(62,230,212,.20),transparent 64%);animation-duration:38s}
-.rays{position:absolute;right:-570px;top:-210px;width:1400px;height:1400px;border-radius:50%;pointer-events:none;opacity:.16;background:repeating-conic-gradient(from 0deg,rgba(244,185,62,.9) 0deg 2.2deg,transparent 2.2deg 11.25deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 66%);mask-image:radial-gradient(circle,#000 0,transparent 66%);animation:spin-cw 240s linear infinite;will-change:transform}
-.sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.sp{position:absolute;bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#FFF3CF 0%,rgba(244,185,62,.65) 38%,rgba(244,185,62,0) 70%);opacity:0;animation:rise var(--d) linear infinite}
-.lt{position:absolute;bottom:-60px;width:30px;height:43px;overflow:visible;opacity:0;animation:rise var(--d) linear infinite}
-@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}4%{opacity:.95}25%{transform:translate3d(var(--x),-1400px,0)}50%{transform:translate3d(calc(var(--x) * -1),-2800px,0)}75%{transform:translate3d(var(--x),-4200px,0)}96%{opacity:.95}100%{transform:translate3d(0,-5600px,0);opacity:0}}
-@keyframes aurora-drift{from{transform:translate3d(-60px,-40px,0) scale(1)}to{transform:translate3d(90px,70px,0) scale(1.18)}}
-@keyframes rise-in{from{opacity:.25;transform:translateY(56px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes wipe-in{from{opacity:.35;clip-path:inset(0 30% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-@keyframes progress-grow{to{transform:scaleX(1)}}
-@supports (animation-timeline: view()){
-.pillar,.social-card,#ve-toi>div:first-child,#gioi-thieu>div:first-child,#ket-noi>div:first-child,#rong,#hop-tac>div,#triet-ly>div{animation:rise-in linear backwards;animation-timeline:view();animation-range:entry 0% entry 60%}
-#triet-ly p{animation:wipe-in linear backwards;animation-timeline:view();animation-range:entry 10% cover 40%}
-.progress{animation:progress-grow linear both;animation-timeline:scroll(root)}
-}
 @keyframes spin-cw{to{transform:rotate(360deg)}}
 @keyframes spin-ccw{to{transform:rotate(-360deg)}}
 @keyframes drum-sway{0%{transform:rotateX(16deg) rotateY(-26deg)}50%{transform:rotateX(-4deg) rotateY(4deg)}100%{transform:rotateX(12deg) rotateY(28deg)}}
@@ -94,9 +63,9 @@ html{scroll-behavior:smooth}
 .cloud-a{animation:cloud-drift 14s ease-in-out infinite}
 .cloud-b{animation:cloud-drift 18s ease-in-out infinite reverse}
 @media (hover:hover) and (pointer:fine){.dl-star{filter:drop-shadow(0 0 12px rgba(244,185,62,.95)) drop-shadow(0 0 26px rgba(224,40,62,.6))}.dl-gold{filter:drop-shadow(0 0 4px rgba(244,185,62,.55))}}
-@media (max-width: 900px){.drum-stage{opacity:.3;width:420px;height:420px;right:-150px;top:110px}.topbar{position:relative}.aurora{width:520px;height:520px;animation:none;will-change:auto}.a3,.a4,.m-off{display:none}}
-@media (max-width: 900px),(pointer:coarse){.drum-tilt,.rong-tilt{transform-style:flat;animation:none;will-change:auto}.ring-el{will-change:auto}.fx-heavy,.drum-glow,.rl-back,.rl-front{display:none}.drum-sweep{display:none}.drum-glow{animation:none;opacity:.7}.shine,.head-bob,.mane-wave,.whisker-wave,.pearl-float,.rong-float,.cloud-a,.cloud-b{animation:none}.rl-dragon{filter:none}.ring-cw{animation-duration:120s}.ring-ccw{animation-duration:120s}}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.aurora,.rays,.sp,.lt,.progress,.pillar,.social-card,#ve-toi>div:first-child,#gioi-thieu>div:first-child,#ket-noi>div:first-child,#rong,#hop-tac>div,#triet-ly>div,#triet-ly p{animation:none}.drum-tilt,.drum-glow,.drum-sweep,.ring-cw,.ring-ccw,.star-el,.rong-tilt,.rong-float,.shine,.head-bob,.mane-wave,.whisker-wave,.pearl-float,.cloud-a,.cloud-b{animation:none}}
+@media (max-width: 900px){.drum-stage{opacity:.3}}
+@media (max-width: 900px),(pointer:coarse){.drum-sweep{display:none}.drum-glow{animation:none;opacity:.7}.shine,.head-bob,.mane-wave,.whisker-wave,.pearl-float,.rong-float,.cloud-a,.cloud-b{animation:none}.rl-dragon{filter:none}.ring-cw{animation-duration:120s}.ring-ccw{animation-duration:120s}}
+@media (prefers-reduced-motion: reduce){.drum-tilt,.drum-glow,.drum-sweep,.ring-cw,.ring-ccw,.star-el,.rong-tilt,.rong-float,.shine,.head-bob,.mane-wave,.whisker-wave,.pearl-float,.cloud-a,.cloud-b{animation:none}}
 .pillar{transition:transform .2s ease,border-color .2s ease}
 .pillar:hover{transform:translateY(-4px);border-color:rgba(244,185,62,.55)}
 .social-card{transition:transform .2s ease,border-color .2s ease}
@@ -108,7 +77,7 @@ html{scroll-behavior:smooth}
 
 
 
-<div style="position: relative; overflow: clip; width: 100%; box-sizing: border-box; color: #EEF1F7; background: radial-gradient(900px 620px at 88% -4%, rgba(224,40,62,0.42), transparent 62%), radial-gradient(760px 560px at -6% 30%, rgba(62,230,212,0.11), transparent 62%), radial-gradient(900px 600px at 70% 1150px, rgba(244,185,62,0.12), transparent 64%), radial-gradient(800px 600px at 8% 1750px, rgba(62,230,212,0.07), transparent 64%), radial-gradient(900px 640px at 100% 2500px, rgba(224,40,62,0.22), transparent 62%), linear-gradient(180deg, #080C16 0%, #0A1022 45%, #0C0A16 100%);">
+<div style="position: relative; overflow: hidden; width: 100%; box-sizing: border-box; color: #EEF1F7; background: radial-gradient(900px 620px at 88% -4%, rgba(224,40,62,0.42), transparent 62%), radial-gradient(760px 560px at -6% 30%, rgba(62,230,212,0.11), transparent 62%), radial-gradient(900px 600px at 70% 1150px, rgba(244,185,62,0.12), transparent 64%), radial-gradient(800px 600px at 8% 1750px, rgba(62,230,212,0.07), transparent 64%), radial-gradient(900px 640px at 100% 2500px, rgba(224,40,62,0.22), transparent 62%), linear-gradient(180deg, #080C16 0%, #0A1022 45%, #0C0A16 100%);">
 
 <!-- lưới nền mờ -->
 <div style="position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%); mask-image: linear-gradient(180deg, #000 0%, transparent 55%);"></div>
@@ -249,57 +218,17 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 
-<!-- nền sống động -->
-<div class="rays fx-heavy" aria-hidden="true"></div>
-<div class="aurora a1" aria-hidden="true"></div>
-<div class="aurora a2" aria-hidden="true"></div>
-<div class="aurora a3" aria-hidden="true"></div>
-<div class="aurora a4" aria-hidden="true"></div>
-<div class="sparks" aria-hidden="true">
-<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
-<defs>
-<linearGradient id="lt-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A5A"/><stop offset="1" stop-color="#E0283E"/></linearGradient>
-<radialGradient id="lt-glow"><stop offset="0" stop-color="#FFC86B" stop-opacity="0.55"/><stop offset="1" stop-color="#FFC86B" stop-opacity="0"/></radialGradient>
-<g id="lt">
-<circle cx="12" cy="16" r="18" fill="url(#lt-glow)"/>
-<path d="M8,3 h8 v3 h-8z" fill="#F4B93E"/>
-<path d="M6,6 h12 c3,3 3,15 0,18 h-12 c-3,-3 -3,-15 0,-18z" fill="url(#lt-g)" stroke="#FFE9A8" stroke-width="0.8"/>
-<path d="M12,6 v18 M9,6 c-2,6 -2,12 0,18 M15,6 c2,6 2,12 0,18" fill="none" stroke="#FFE9A8" stroke-opacity="0.6" stroke-width="0.8"/>
-<path d="M8,24 h8 v2 h-8z" fill="#F4B93E"/>
-<path d="M12,26 v7" stroke="#F4B93E" stroke-width="1.2" stroke-linecap="round"/>
-</g>
-</defs>
-</svg>
-<i class="sp" style="left: 5%; --d: 64s; --s: 14px; --x: 26px; animation-delay: -6s;"></i>
-<i class="sp" style="left: 19%; --d: 82s; --s: 10px; --x: 34px; animation-delay: -41s;"></i>
-<i class="sp" style="left: 33%; --d: 70s; --s: 16px; --x: 22px; animation-delay: -18s;"></i>
-<i class="sp" style="left: 47%; --d: 94s; --s: 10px; --x: 30px; animation-delay: -63s;"></i>
-<i class="sp" style="left: 61%; --d: 76s; --s: 14px; --x: 28px; animation-delay: -30s;"></i>
-<i class="sp" style="left: 74%; --d: 88s; --s: 12px; --x: 36px; animation-delay: -52s;"></i>
-<i class="sp m-off" style="left: 88%; --d: 68s; --s: 16px; --x: 24px; animation-delay: -12s;"></i>
-<i class="sp m-off" style="left: 94%; --d: 98s; --s: 10px; --x: 32px; animation-delay: -77s;"></i>
-<i class="sp m-off" style="left: 12%; --d: 86s; --s: 12px; --x: 28px; animation-delay: -24s;"></i>
-<i class="sp m-off" style="left: 40%; --d: 74s; --s: 14px; --x: 20px; animation-delay: -47s;"></i>
-<i class="sp m-off" style="left: 55%; --d: 92s; --s: 10px; --x: 34px; animation-delay: -9s;"></i>
-<i class="sp m-off" style="left: 82%; --d: 80s; --s: 12px; --x: 26px; animation-delay: -58s;"></i>
-<svg class="lt" viewBox="0 0 24 34" style="left: 9%; --d: 96s; --x: 34px; animation-delay: -20s;"><use href="#lt"/></svg>
-<svg class="lt" viewBox="0 0 24 34" style="left: 38%; --d: 108s; --x: 40px; animation-delay: -70s;"><use href="#lt"/></svg>
-<svg class="lt" viewBox="0 0 24 34" style="left: 67%; --d: 100s; --x: 36px; animation-delay: -44s;"><use href="#lt"/></svg>
-<svg class="lt m-off" viewBox="0 0 24 34" style="left: 91%; --d: 112s; --x: 30px; animation-delay: -88s;"><use href="#lt"/></svg>
-<svg class="lt m-off" viewBox="0 0 24 34" style="left: 24%; --d: 104s; --x: 38px; animation-delay: -4s;"><use href="#lt"/></svg>
-</div>
-
 <!-- bụi sao -->
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 1300px; pointer-events: none; opacity: 0.7; background-image: radial-gradient(1.6px 1.6px at 6% 12%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 14% 34%, #F4B93E, transparent), radial-gradient(1.6px 1.6px at 22% 8%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 31% 52%, #3EE6D4, transparent), radial-gradient(1.6px 1.6px at 39% 22%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 47% 70%, #F4B93E, transparent), radial-gradient(1.6px 1.6px at 55% 14%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 63% 44%, #3EE6D4, transparent), radial-gradient(1.6px 1.6px at 71% 78%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 79% 28%, #F4B93E, transparent), radial-gradient(1.6px 1.6px at 86% 60%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 93% 18%, #3EE6D4, transparent), radial-gradient(1.6px 1.6px at 97% 84%, #FFFFFF, transparent), radial-gradient(1.2px 1.2px at 10% 88%, #F4B93E, transparent), radial-gradient(1.2px 1.2px at 27% 92%, #FFFFFF, transparent);"></div>
 
 <!-- sàn lưới tương lai -->
-<div class="fx-heavy" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 720px; height: 460px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%);">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 720px; height: 460px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%);">
 <div style="position: absolute; left: -50%; right: -50%; top: 0; bottom: -260px; transform: perspective(520px) rotateX(64deg); transform-origin: top center; background-image: linear-gradient(rgba(244,185,62,0.30) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(244,185,62,0.30) 1.5px, transparent 1.5px); background-size: 72px 72px;"></div>
 <div style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #E0283E, #F4B93E, #E0283E, transparent); box-shadow: 0 0 24px 4px rgba(224,40,62,0.6);"></div>
 </div>
 
 <!-- mạch điện tử bên trái -->
-<svg class="fx-heavy" aria-hidden="true" viewBox="0 0 420 700" width="420" height="700" style="position: absolute; left: 0; top: 130px; max-width: none; opacity: 0.5; pointer-events: none; filter: drop-shadow(0 0 6px rgba(62,230,212,0.8));">
+<svg aria-hidden="true" viewBox="0 0 420 700" width="420" height="700" style="position: absolute; left: 0; top: 130px; max-width: none; opacity: 0.5; pointer-events: none; filter: drop-shadow(0 0 6px rgba(62,230,212,0.8));">
 <g fill="none" stroke="#3EE6D4" stroke-width="1.5">
 <path d="M0 60 H90 L130 100 H250 L290 140 V260"/>
 <path d="M0 200 H60 L100 240 V380 L140 420 H230"/>
@@ -313,7 +242,7 @@ html{scroll-behavior:smooth}
 </svg>
 
 <!-- mạch điện tử bên phải -->
-<svg class="fx-heavy" aria-hidden="true" viewBox="0 0 420 700" width="420" height="700" style="position: absolute; right: 0; top: 760px; max-width: none; opacity: 0.4; transform: scaleX(-1); pointer-events: none; filter: drop-shadow(0 0 6px rgba(62,230,212,0.8));">
+<svg aria-hidden="true" viewBox="0 0 420 700" width="420" height="700" style="position: absolute; right: 0; top: 760px; max-width: none; opacity: 0.4; transform: scaleX(-1); pointer-events: none; filter: drop-shadow(0 0 6px rgba(62,230,212,0.8));">
 <g fill="none" stroke="#3EE6D4" stroke-width="1.5">
 <path d="M0 60 H90 L130 100 H250 L290 140 V260"/>
 <path d="M0 200 H60 L100 240 V380 L140 420 H230"/>
@@ -325,7 +254,7 @@ html{scroll-behavior:smooth}
 </svg>
 
 <!-- Điều hướng -->
-<div class="topbar"><div class="topbar-in">
+<div style="position: relative; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;">
 <a href="#dau-trang" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 0.06em; color: transparent; background: linear-gradient(95deg, #FFE9A8 0%, #F4B93E 45%, #FF4A5F 100%); -webkit-background-clip: text; background-clip: text;">LETUCHIENGION</a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;">
 <a class="nav-link" href="#ve-toi">Về tôi</a>
@@ -336,11 +265,9 @@ html{scroll-behavior:smooth}
 <a class="btn-red" href="https://www.youtube.com/@letuchiengion" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 15px;">Đăng ký kênh</a>
 </div>
 </div>
-<div class="progress"></div>
-</div>
 
 <!-- Hero -->
-<div id="dau-trang" style="position: relative; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px 120px; display: flex; flex-direction: column; gap: 28px;">
+<div id="dau-trang" style="position: relative; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px 120px; display: flex; flex-direction: column; gap: 28px;">
 <div style="display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 14px; letter-spacing: 0.18em; color: #F4B93E;">
 <span style="display: inline-block; width: 36px; height: 3px; background: #E0283E;"></span>
 KÊNH YOUTUBE CHÍNH THỨC
@@ -380,7 +307,7 @@ KÊNH YOUTUBE CHÍNH THỨC
 <div class="rong-stage" aria-hidden="true">
 <div class="rong-tilt">
 
-<svg class="rl rl-back" style="transform: translateZ(-120px) scale(1.0667);" viewBox="0 0 1300 460">
+<svg class="rl" style="transform: translateZ(-120px) scale(1.0667);" viewBox="0 0 1300 460">
 <defs>
 <radialGradient id="rg-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E0283E" stop-opacity="0.55"/><stop offset="0.6" stop-color="#E0283E" stop-opacity="0.2"/><stop offset="1" stop-color="#E0283E" stop-opacity="0"/></radialGradient>
 <g id="rg-cloud" fill="none" stroke-linecap="round">
@@ -471,7 +398,7 @@ KÊNH YOUTUBE CHÍNH THỨC
 </g>
 </svg>
 
-<svg class="rl rl-front" style="transform: translateZ(110px) scale(0.9423);" viewBox="0 0 1300 460">
+<svg class="rl" style="transform: translateZ(110px) scale(0.9423);" viewBox="0 0 1300 460">
 <g class="cloud-b"><use href="#rg-cloud" transform="translate(1240,330) scale(0.6)" stroke="#F4B93E" opacity="0.8"/></g>
 <g class="cloud-a"><use href="#rg-cloud" transform="translate(220,404) scale(0.8)" stroke="#3EE6D4" opacity="0.8"/></g>
 <g fill="#FFE9A8" opacity="0.8">
